@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Forest Showcase - Oculus 3 (Meta Quest 3) WebXR</title>
+  <style>*{box-sizing:border-box;-webkit-user-select:none;user-select:none;margin:0;padding:0}body,html{color:#e2e8f0;background-color:#121517;width:100%;height:100%;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;overflow:hidden}#canvas-container{z-index:1;width:100%;height:100%;position:absolute;top:0;left:0}#hud{z-index:10;-webkit-backdrop-filter:blur(16px);pointer-events:auto;background:#12161cc7;border:1px solid #ffffff1f;border-radius:14px;max-width:360px;padding:18px 22px;transition:opacity .3s;position:absolute;top:20px;left:20px;box-shadow:0 12px 36px #00000073}#hud h1{letter-spacing:-.02em;color:#f8fafc;align-items:center;gap:8px;margin-bottom:4px;font-size:1.15rem;font-weight:700;display:flex}#hud p.subtitle{color:#94a3b8;margin-bottom:14px;font-size:.8rem;line-height:1.35}.section-title{text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin-bottom:8px;font-size:.72rem;font-weight:600}.preset-grid{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;display:grid}.btn{color:#f1f5f9;cursor:pointer;background:#ffffff14;border:1px solid #ffffff1f;border-radius:8px;justify-content:center;align-items:center;gap:6px;padding:8px 12px;font-size:.8rem;font-weight:500;transition:all .2s cubic-bezier(.4,0,.2,1);display:flex}.btn:hover{background:#ffffff2e;border-color:#ffffff40;transform:translateY(-1px)}.btn:active{transform:translateY(0)}.btn-sound{color:#93c5fd;background:#1e3a5f;border-color:#3b82f6;width:100%;margin-bottom:14px}.btn-sound:hover{color:#fff;background:#2563eb}.slider-group{margin-bottom:12px}.slider-label{color:#cbd5e1;justify-content:space-between;margin-bottom:4px;font-size:.75rem;display:flex}input[type=range]{-webkit-appearance:none;background:#fff3;border-radius:2px;outline:none;width:100%;height:4px}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;cursor:pointer;background:#38bdf8;border-radius:50%;width:14px;height:14px;box-shadow:0 0 8px #38bdf899}#quest-banner{z-index:10;-webkit-backdrop-filter:blur(14px);color:#cbd5e1;pointer-events:auto;background:#0f172ae0;border:1px solid #38bdf859;border-radius:30px;align-items:center;gap:14px;padding:10px 24px;font-size:.85rem;display:flex;position:absolute;bottom:24px;left:50%;transform:translate(-50%);box-shadow:0 10px 30px #00000080}#quest-banner b{color:#38bdf8}.controls-hint{z-index:10;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#94a3b8;background:#12161cbf;border:1px solid #ffffff1a;border-radius:12px;padding:12px 16px;font-size:.75rem;line-height:1.5;position:absolute;top:20px;right:20px}.controls-hint b{color:#f1f5f9}#vr-button-styled{color:#fff!important;letter-spacing:.05em!important;cursor:pointer!important;z-index:99!important;background:linear-gradient(135deg,#2563eb,#7c3aed)!important;border:1px solid #fff6!important;border-radius:30px!important;padding:14px 28px!important;font-family:inherit!important;font-size:1rem!important;font-weight:700!important;transition:transform .2s,box-shadow .2s!important;position:absolute!important;bottom:74px!important;left:50%!important;transform:translate(-50%)!important;box-shadow:0 10px 30px #2563eb99!important}#vr-button-styled:hover{transform:translate(-50%)scale(1.04)!important;box-shadow:0 12px 36px #7c3aedcc!important}</style>
+  <script type="module" crossorigin src="./assets/index-BTYmJ6_a.js"></script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Glassmorphic Dashboard HUD -->
+  <div id="hud">
+    <h1>🌲 Forest Showcase</h1>
+    <p class="subtitle">Custom Hyper-Realistic Forest scene optimized for <b>Meta Quest 3</b> (Toni Macaroni style).</p>
+
+    <button id="btn-sound" class="btn btn-sound">
+      🔊 Enable Forest Ambience & Birds
+    </button>
+
+    <div class="section-title">Atmosphere Presets</div>
+    <div class="preset-grid">
+      <button id="preset-morning" class="btn">🌅 Morning Sun</button>
+      <button id="preset-misty" class="btn">🌫️ Misty Canopy</button>
+      <button id="preset-golden" class="btn">🌇 Golden Hour</button>
+      <button id="preset-midday" class="btn">☀️ High Noon</button>
+    </div>
+
+    <button id="btn-export-glb" class="btn" style="width: 100%; margin-bottom: 14px; background: rgba(34, 197, 94, 0.15); border-color: #22c55e; color: #86efac;">
+      💾 Export Scene as .GLB (3D Model)
+    </button>
+
+    <div class="slider-group">
+      <div class="slider-label">
+        <span>Wind Strength</span>
+      </div>
+      <input type="range" id="slider-wind" min="0.2" max="3.0" step="0.1" value="1.0" />
+    </div>
+
+    <div class="slider-group">
+      <div class="slider-label">
+        <span>Atmospheric Fog</span>
+      </div>
+      <input type="range" id="slider-fog" min="0.005" max="0.05" step="0.002" value="0.018" />
+    </div>
+  </div>
+
+  <!-- Desktop Controls Reference -->
+  <div class="controls-hint">
+    <div><b>Desktop Preview:</b></div>
+    <div>• Click screen to lock mouse</div>
+    <div>• <b>W A S D</b> to walk, <b>Shift</b> to sprint</div>
+    <div style="margin-top: 6px;"><b>Quest 3 Controllers:</b></div>
+    <div>• Left Stick: Walk & Strafe</div>
+    <div>• Right Stick: Snap Turn</div>
+    <div>• Trigger: Interact with 3D Signpost</div>
+  </div>
+
+  <!-- Quest 3 Direct Connection Info -->
+  <div id="quest-banner">
+    <span>🥽 <b>Quest 3 Access:</b> Open Meta Quest Browser & go to your local IP on port 5173 (e.g. <code>https://192.168.1.183:5173</code>)</span>
+  </div>
+
+</body>
+</html>
